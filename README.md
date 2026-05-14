@@ -98,33 +98,81 @@ Data quality and ingestion monitoring metrics.
 ``` 
 # Data Quality Controls
 
-The project includes automated dbt tests:
+Le projet comprend des tests automatisés de données :
 
-- uniqueness checks
-- not null checks
-- referential integrity
-- temperature range validation
-- humidity range validation
-- pressure range validation
-- duplicate detection
+- vérifications d'unicité
+
+- vérifications de non-nullité
+
+- intégrité référentielle
+
+- validation de la plage de température
+
+- validation de la plage d'humidité
+
+- validation de la plage de pression
+- détection des doublons
 ```
-Current test status:
+État actuel des tests :
 
-16 tests passed
-0 errors
+16 tests réussis
+
+0 erreur
+```
+
+# Variables d'environnement
+
+Créez un fichier .env en suivant le fichier .env.exemple :
+```
+POSTGRES_HOST=postgres
+POSTGRES_PORT=[numéro du port choisi]
+POSTGRES_DB=forecast20
+POSTGRES_USER=[nom_du_user]
+POSTGRES_PASSWORD=[mot_de_passe]
+POSTGRES_SCHEMA_RAW=raw_meltano
 ```
 
 # Pipeline Steps
 
 > [!IMPORTANT]
-> - Meltano ingestion
-> - PostgreSQL raw loading
-> - dbt transformations
-> - dbt quality tests
+> - Ingestion Meltano
+> - Chargement brut PostgreSQL
+> - Transformations dbt
+> - Tests de qualité dbt
 
 # dbt Commands
 
-Run transformations
+##### Run transformations
+``` bash/
 dbt run
-Execute tests
+```
+##### Execute tests
+``` bash/
 dbt test
+```
+
+# Architecture cible AWS
+
+Architecture de déploiement prévue :
+```
+AWS EC2
+    └── Docker Compose
+            ├── Meltano/dbt pipeline
+            └── PostgreSQL RDS
+```
+Améliorations futures optionnelles :
+
+- Stockage S3
+- Surveillance CloudWatch
+- Orchestration Airflow
+- Chargement incrémentiel
+- Déploiement CI/CD
+
+# Fonctionnalités clés
+
+- Architecture ELT modulaire
+- Exécution conteneurisée
+- Contrôles automatisés de la qualité des données
+- Gestion sécurisée des variables d'environnement
+- Infrastructure reproductible
+- Bases de données PostgreSQL prêtes pour l'analyse
