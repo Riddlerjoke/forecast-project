@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: dim_station
+    description: "Dimension des stations météo consolidées."
+    columns:
+      - name: station_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_station')
+                field: station_id
+
+      - name: station_code_source
+        tests:
+          - not_null
+
+  - name: fct_weather_observation
+    description: "Table de faits des observations météo consolidées."
+    columns:
+      - name: observation_id
+        tests:
+          - not_null
+          - unique
+
+      - name: station_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_station')
+              field: station_id
+
+      - name: observed_at_utc
+        tests:
+          - not_null
+
+  - name: fct_data_quality
+    description: "Indicateurs de qualité et de latence des données météo."
+    columns:
+      - name: quality_id
+        tests:
+          - not_null
+          - unique
+
+      - name: source_name
+        tests:
+          - not_null
+
+      - name: station_code_source
+        tests:
+          - not_null
+
+      - name: error_rate_pct
+        description: "Taux de données invalides en pourcentage"
+
+      - name: avg_latency_min
+        description: "Latence moyenne en minutes"
+
+      - name: max_latency_min
+        description: "Latence maximale en minutes"

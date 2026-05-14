@@ -1,0 +1,10 @@
+.venv/
+forecast20_meltano/.meltano/
+forecast20_meltano/output/
+dbt_project/forecast20_dbt/target/
+dbt_project/forecast20_dbt/dbt_packages/
+__pycache__/
+*.pyc
+.git/
+.idea/
+.env

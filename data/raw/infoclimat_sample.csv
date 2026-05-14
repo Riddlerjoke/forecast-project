@@ -1,0 +1,5 @@
+source_name,station_code_source,station_name_source,observation_ts_source,temperature,humidity,pressure,wind_speed,wind_gust,wind_direction,precipitation,dew_point
+InfoClimat,BERGUES,Bergues,2026-02-01 10:00:00,6.2,81,1015,18,25,220,0.0,3.1
+InfoClimat,BERGUES,Bergues,2026-02-01 10:10:00,6.4,80,1015,20,28,225,0.0,3.2
+InfoClimat,HAZEBROUCK,Hazebrouck,2026-02-01 10:00:00,5.9,84,1014,16,24,210,0.2,3.0
+InfoClimat,LILLELESQUIN,Lille-Lesquin,2026-02-01 10:00:00,6.0,82,1016,19,27,230,0.0,3.3

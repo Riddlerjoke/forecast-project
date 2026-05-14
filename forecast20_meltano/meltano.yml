@@ -1,0 +1,42 @@
+default_environment: dev
+project_id: 019e25be-6115-7457-8800-ccd76ab78e13
+
+environments:
+  - name: dev
+  - name: staging
+  - name: prod
+
+plugins:
+  extractors:
+    - name: tap-csv
+      variant: meltanolabs
+      pip_url: git+https://github.com/MeltanoLabs/tap-csv.git
+      config:
+        files:
+          - entity: infoclimat_observations
+            path: data/infoclimat_sample.csv
+            keys:
+              - station_code_source
+              - observation_ts_source
+          - entity: weatherunderground_observations
+            path: data/weatherunderground_sample.csv
+            keys:
+              - station_code_source
+              - observation_ts_source
+
+  loaders:
+    - name: target-postgres
+      variant: meltanolabs
+      pip_url: meltanolabs-target-postgres
+      config:
+        host: ${POSTGRES_HOST}
+        port: ${POSTGRES_PORT}
+        user: ${POSTGRES_USER}
+        password: ${POSTGRES_PASSWORD}
+        database: ${POSTGRES_DB}
+        default_target_schema: ${POSTGRES_SCHEMA_RAW}
+
+  utilities:
+    - name: dbt-postgres
+      variant: dbt-labs
+      pip_url: dbt-core~=1.10.0 dbt-postgres~=1.10.0 meltano-dbt-ext

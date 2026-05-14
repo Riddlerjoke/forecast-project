@@ -1,0 +1,5 @@
+source_name,station_code_source,station_name_source,observation_ts_source,temperature,humidity,pressure,wind_speed,wind_gust,wind_direction,precipitation,solar_radiation,uv_index
+WeatherUnderground,ICHTEGEM,Ichtegem,2026-02-01 10:00:00,5.8,85,1013,14,20,205,0.1,110,1
+WeatherUnderground,ICHTEGEM,Ichtegem,2026-02-01 10:15:00,5.9,84,1013,15,21,210,0.0,115,1
+WeatherUnderground,LAMADELEINE,La Madeleine,2026-02-01 10:00:00,6.0,83,1014,15,21,215,0.0,120,1
+WeatherUnderground,LAMADELEINE,La Madeleine,2026-02-01 10:15:00,6.1,82,1014,16,22,210,0.0,130,1

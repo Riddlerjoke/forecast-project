@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: forecast20_postgres
+    environment:
+      POSTGRES_USER: forecast_user
+      POSTGRES_PASSWORD: forecast_pass
+      POSTGRES_DB: forecast20
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+  pipeline:
+    build: .
+    container_name: forecast20_pipeline
+    depends_on:
+      - postgres
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: forecast20
+      POSTGRES_USER: forecast_user
+      POSTGRES_PASSWORD: forecast_pass
+      POSTGRES_SCHEMA_RAW: raw_meltano
+    volumes:
+      - .:/app
+    command: python scripts/run_pipeline.py
+
+volumes:
+  postgres_data:
