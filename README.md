@@ -1,16 +1,18 @@
 # Forecast 2.0 — ELT Weather Data Pipeline
 
-## Overview
+## Aperçu
 
-Forecast 2.0 is a Data Engineering project designed to ingest, transform, validate, and expose meteorological data for electricity demand forecasting models.
+Forecast 2.0 est un projet d'ingénierie des données conçu pour ingérer, transformer, valider et exposer des données météorologiques destinées aux modèles de prévision de la demande en électricité.
 
-The project simulates a real-world industrial ELT pipeline for GreenAndCoop, a French renewable energy provider.
+Ce projet simule un pipeline industriel réel de transport d'électricité pour GreenAndCoop, un fournisseur français d'énergies renouvelables.
 
-The pipeline integrates heterogeneous weather data sources from:
-- InfoClimat weather stations
-- Weather Underground amateur stations
+Le pipeline intègre des sources de données météorologiques hétérogènes provenant :
 
-The objective is to provide reliable and analytics-ready datasets for Data Science and Machine Learning teams.
+- des stations météorologiques InfoClimat
+
+- des stations amateurs Weather Underground
+
+L'objectif est de fournir des jeux de données fiables et prêts à l'analyse aux équipes de science des données et d'apprentissage automatique.
 
 ---
 
@@ -111,3 +113,18 @@ Current test status:
 16 tests passed
 0 errors
 ```
+
+# Pipeline Steps
+
+> [!IMPORTANT]
+> - Meltano ingestion
+> - PostgreSQL raw loading
+> - dbt transformations
+> - dbt quality tests
+
+# dbt Commands
+
+Run transformations
+dbt run
+Execute tests
+dbt test
